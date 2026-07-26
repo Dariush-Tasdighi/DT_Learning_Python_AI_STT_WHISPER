@@ -1,0 +1,16 @@
+.env
+
+.venv/
+.vscode/
+__pycache__/
+
+data/
+temp/
+input/
+output/
+speech_files/
+
+app.py.log
+learn_03.py.log
+learn_01.py.log
+learn_02.py.log
