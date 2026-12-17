@@ -1,14 +1,14 @@
 # Learning STT (Speech to Text) with 'openai-whisper' package
 
-## Tips and Tricks about Raw Models
-
-## This program was developed by
+## This project was developed by
 
 - **Dariush Tasdighi**
+  - From Iran / Tehran
   - Mobile Number: +98 912 108 7461
   - Email Address: <DariushT@GMail.com>
   - Telegram ID: <https://t.me/Dariush_Tasdighi>
-  - Virgool: <https://virgool.io/@dariush-tasdighi>
+  - Github: <https://github.com/dariush-tasdighi>
+  - Virgool: <https://virgool.ir/@dariush-tasdighi>
   - Aparat: <https://www.aparat.com/IranianExperts>
   - LinkedIn: <https://www.linkedin.com/in/tasdighi>
   - Instagram: <https://www.instagram.com/dariushtasdighi>
@@ -16,9 +16,9 @@
     - <https://t.me/IranianExperts>
     - <https://t.me/DT_PYTHON_LEARNING>
 
-## Used Packages
+## Main Packages
 
-### 'rich' package
+### 'rich' Package
 
 - <https://pypi.org/project/rich>
 - <https://github.com/Textualize/rich>
@@ -26,7 +26,7 @@
   - <https://rich.readthedocs.io/en/latest>
   - <https://rich.readthedocs.io/en/latest/appendix/colors.html>
 
-### 'PyAudio' package
+### 'PyAudio' Package
 
 - <https://pypi.org/project/PyAudio>
 - <https://github.com/CristiFati/pyaudio>
@@ -34,24 +34,24 @@
   - <https://people.csail.mit.edu/hubert/pyaudio>
   - <https://people.csail.mit.edu/hubert/pyaudio/docs>
 
-### 'readchar' package
+### 'readchar' Package
 
 - <https://pypi.org/project/readchar>
 - <https://github.com/magmax/python-readchar>
 
-### 'playsound3' package
+### 'playsound3' Package
 
 - <https://pypi.org/project/playsound3>
 - <https://github.com/szmikler/playsound3>
 - **More:**
   - <https://github.com/szmikler/playsound3/blob/main/README.md>
 
-### 'openai-whisper' package
+### 'openai-whisper' Package
 
 - <https://pypi.org/project/openai-whisper>
 - <https://github.com/openai/whisper>
 
-### 'SpeechRecognition' package
+### 'SpeechRecognition' Package
 
 - <https://pypi.org/project/SpeechRecognition>
 - <https://github.com/Uberi/speech_recognition>
@@ -61,7 +61,7 @@
 
 ## Setup Environment
 
-```bash
+```powershell
 # python -m venv .venv
 # .\.venv\Scripts\activate
 
@@ -72,26 +72,43 @@
 # deactivate
 ```
 
-```bash
+```powershell
+py install 3.13 -u
+
 py -3.13 -m venv .venv.3.13
 .\.venv.3.13\Scripts\activate
 
-python -m pip list
-python -m pip install -r .\requirements.3.13.txt -U
-python -m pip list
+py -m pip list
+py -m pip install -r .\requirements.3.13.txt -U
+py -m pip list
 
 deactivate
 ```
 
-- **Note:** Two packages ('openai-whisper' and 'SpeechRecognition') does not work with Python 3.14!
+- **Note:** The 'PyAudio' package does not work on Python 3.14 and 3.15!
 
-```bash
+```powershell
+# py install 3.14 -u
+
 # py -3.14 -m venv .venv.3.14
 # .\.venv.3.14\Scripts\activate
 
-# python -m pip list
-# python -m pip install -r .\requirements.3.14.txt -U
-# python -m pip list
+# py -m pip list
+# py -m pip install -r .\requirements.3.14.txt -U
+# py -m pip list
+
+# deactivate
+```
+
+```powershell
+# py install 3.15 -u
+
+# py -3.15 -m venv .venv.3.15
+# .\.venv.3.15\Scripts\activate
+
+# py -m pip list
+# py -m pip install -r .\requirements.3.15.txt -U
+# py -m pip list
 
 # deactivate
 ```
@@ -125,7 +142,7 @@ ffmpeg -version
 
 ## For using 'GPU' / 'CUDA'
 
-- Not OK! Python / Python Module         -> GPU ('NVIDIA')
+- NOT OK! Python / Python Module         -> GPU ('NVIDIA')
 - OK!     Python / Python Module -> CUDA -> GPU ('NVIDIA')
 
 ### Check your 'GPU' card
@@ -149,13 +166,13 @@ ffmpeg -version
 
 - Check 'CUDA' Version
 
-- نسخه برنامه ذیل ملاک است
+- نسخه برنامه ذیل، ملاک است
 
 ```shell
 nvidia-smi
 ```
 
-- نسخه برنامه ذیل اصلا ملاک نیست
+- !نسخه برنامه ذیل، اصلا ملاک نیست
 
 ```shell
 nvcc --version
@@ -176,13 +193,40 @@ python -m pip uninstall torch torchvision torchaudio -y
 - **Note:** The below packages size is about 3 GB!
 
 ```shell
+python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu134 -Uv  --retries 200 --timeout 30
+
 # Note: The below code does not work!
 # python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu129 -U
 
 # python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128 -U
 
 python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126 -U
+python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126 -Uv
 python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126 -Uv  --retries 200 --timeout 30
+```
+
+- Direct Links:
+  - Location:
+    - C:\Users\dariu\AppData\Local\Temp\
+    - C:\Users\dariu\AppData\Local\Temp\pip-unpack-????????\torch-2.13.0+cu126-cp312-cp312-win_amd64.whl
+    - C:\Users\dariu\AppData\Local\Temp\pip-unpack-na9flcaw\torch-2.13.0+cu126-cp312-cp312-win_amd64.whl
+  - File:
+    - torch-2.13.0+cu126-cp312-cp312-win_amd64.whl
+  - Download:
+    - <https://download.pytorch.org/whl>
+      - <https://download.pytorch.org/whl/cu126/torch>
+      - <https://download.pytorch.org/whl/nightly/cu126/torch>
+      - <https://download.pytorch.org/whl/cu128/torch>
+  - Create a folder / directory with the name of (For Example): 'wheels'
+    - Copy the .whl file(s) to this folder / directory:
+
+```shell
+python -m pip install --no-index --find-links=".\wheels" torch
+python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126 -Uv
+```
+
+```shell
+python -c "import torch; print(torch.__version__); print('CUDA:', torch.cuda.is_available()); print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'NO GPU')"
 ```
 
 ---

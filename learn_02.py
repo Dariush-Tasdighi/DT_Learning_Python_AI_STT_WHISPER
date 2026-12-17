@@ -1,5 +1,6 @@
 # **************************************************
 from rich import print
+
 from dt_utility import (
     clear_screen,
     display_main_divider,
@@ -9,7 +10,9 @@ import speech_recognition as sr
 
 clear_screen()
 display_main_divider()
+
 print(f"Version of 'speech_recognition' package: {sr.__version__}")
+
 display_main_divider()
 print()
 # **************************************************
@@ -20,6 +23,8 @@ print()
 # > python -m pip install -U PyAudio
 # **************************************************
 # from rich import print
+# from typing import List
+
 # from dt_utility import (
 #     clear_screen,
 #     display_main_divider,
@@ -30,11 +35,13 @@ print()
 # clear_screen()
 # display_main_divider()
 
-# microphone_names: list = sr.Microphone.list_microphone_names()
+# microphone_names: List = sr.Microphone.list_microphone_names()
 
-# for index, name in enumerate(microphone_names, start=1):
-#     fixed_name = str(name).replace("\r", "").replace("\n", "").ljust(80, " ")
-#     message = f"Name: {fixed_name} - Index: {index}"
+# # for name in microphone_names:
+# # for index, name in enumerate(iterable=microphone_names, start=1):
+# for index, name in enumerate(iterable=microphone_names, start=0):
+#     fixed_name: str = str(name).replace("\r", "").replace("\n", "").ljust(80, " ")
+#     message: str = f"Name: {fixed_name} - Index: {index}"
 #     print(message)
 
 # display_main_divider()
@@ -45,28 +52,33 @@ print()
 # **************************************************
 # from rich import print
 # from typing import Final
+
 # from dt_utility import (
 #     clear_screen,
 #     display_main_divider,
 # )
 
 # import speech_recognition as sr
+# from speech_recognition import AudioData
+
+# # Note: Sample Rate: 16_000, Mono, 16-bit PCM, WAV -> Transcription Accuracy: 95%+
 
 # MICROPHONE_DURATION: Final[int] = 1
 # MICROPHONE_DEVICE_INDEX: Final[int] = 1
 # MICROPHONE_CHUNK_SIZE: Final[int] = 1_024
-# MICROPHONE_FRAME_RATE: Final[int] = 48_000
-# TEMP_AUDIO_FILE_PATH: str = "./speech_files/LiveRecording_01.wav"
+# MICROPHONE_SAMPLE_RATE: Final[int] = 16_000  # 16_000, 24_000, 44_100, 48_000, ...
+
+# TEMP_AUDIO_FILE_PATH: Final[str] = "./speech_files/LiveRecording_01.wav"
 
 # clear_screen()
 # display_main_divider()
 
-# # file = open(...)
-# # with open(...) as file
+# # file = open(...)       -> Bad Practice
+# # with open(...) as file -> Best Practice
 
 # with sr.Microphone(
 #     chunk_size=MICROPHONE_CHUNK_SIZE,
-#     sample_rate=MICROPHONE_FRAME_RATE,
+#     sample_rate=MICROPHONE_SAMPLE_RATE,
 #     device_index=MICROPHONE_DEVICE_INDEX,
 # ) as microphone:
 #     recognizer = sr.Recognizer()
@@ -78,13 +90,14 @@ print()
 
 #     print("Listening...")
 
-#     audio = recognizer.listen(source=microphone)
-#     data = audio.get_wav_data()
+#     audio: AudioData = recognizer.listen(source=microphone)
+#     data: bytes = audio.get_wav_data()
 
 #     with open(file=TEMP_AUDIO_FILE_PATH, mode="wb") as file:
 #         file.write(data)
 
 #     print("Finished.")
+
 #     display_main_divider()
 #     print()
 # **************************************************
@@ -93,37 +106,39 @@ print()
 # **************************************************
 # from rich import print
 # from typing import Final
+
 # from dt_utility import (
 #     clear_screen,
+#     display_divider,
 #     display_main_divider,
 #     display_error_message,
 # )
 
 # import speech_recognition as sr
+# from speech_recognition import AudioData
 
 # MICROPHONE_DURATION: Final[int] = 1
 # MICROPHONE_DEVICE_INDEX: Final[int] = 1
 # MICROPHONE_CHUNK_SIZE: Final[int] = 1_024
-# MICROPHONE_FRAME_RATE: Final[int] = 48_000
-# TEMP_AUDIO_FILE_PATH: str = "./speech_files/LiveRecording_02.wav"
+# MICROPHONE_SAMPLE_RATE: Final[int] = 16_000
+
+# TEMP_AUDIO_FILE_PATH: Final[str] = "./speech_files/LiveRecording_02.wav"
 
 # # NEW
-# MICROPHONE_PAUSE_THRESHOLD: Final[float] = 5.0
+# MICROPHONE_PAUSE_THRESHOLD: Final[float] = 3.0
 # MICROPHONE_PHRASE_TIME_LIMIT: Final[float] = 15.0
 
 
 # # NEW
 # def main() -> None:
-#     """
-#     Main function
-#     """
+#     """Main function"""
 
 #     clear_screen()
 #     display_main_divider()
 
 #     with sr.Microphone(
 #         chunk_size=MICROPHONE_CHUNK_SIZE,
-#         sample_rate=MICROPHONE_FRAME_RATE,
+#         sample_rate=MICROPHONE_SAMPLE_RATE,
 #         device_index=MICROPHONE_DEVICE_INDEX,
 #     ) as microphone:
 #         recognizer = sr.Recognizer()
@@ -138,13 +153,13 @@ print()
 
 #         print("Listening...")
 
-#         audio = recognizer.listen(
+#         audio: AudioData = recognizer.listen(
 #             source=microphone,
 #             # NEW
 #             phrase_time_limit=MICROPHONE_PHRASE_TIME_LIMIT,
 #         )
 
-#         data = audio.get_wav_data()
+#         data: bytes = audio.get_wav_data()
 
 #         with open(file=TEMP_AUDIO_FILE_PATH, mode="wb") as file:
 #             file.write(data)
@@ -171,8 +186,14 @@ print()
 
 
 # **************************************************
+# # NEW
+# import time
+
+# import speech_recognition as sr
+
 # from rich import print
 # from typing import Final
+
 # from dt_utility import (
 #     clear_screen,
 #     display_divider,
@@ -180,37 +201,33 @@ print()
 #     display_error_message,
 # )
 
-# import speech_recognition as sr
-
 # # NEW
-# import time
 # from playsound3 import playsound
+
+# from speech_recognition import AudioData
 
 # MICROPHONE_DURATION: Final[int] = 1
 # MICROPHONE_DEVICE_INDEX: Final[int] = 1
 # MICROPHONE_CHUNK_SIZE: Final[int] = 1_024
-# MICROPHONE_FRAME_RATE: Final[int] = 48_000
+# MICROPHONE_SAMPLE_RATE: Final[int] = 16_000
 # MICROPHONE_PAUSE_THRESHOLD: Final[float] = 3.0
 # MICROPHONE_PHRASE_TIME_LIMIT: Final[float] = 30.0
 
-# TEMP_AUDIO_FILE_PATH: str = "./speech_files/LiveRecording_03.wav"
+# TEMP_AUDIO_FILE_PATH: Final[str] = "./speech_files/LiveRecording_03.wav"
 
 
 # # NEW
 # def listen(audio_file_path: str = TEMP_AUDIO_FILE_PATH) -> None:
-#     """
-#     Listen to microphone and save audio to file function.
-#     """
+#     """Listen to microphone and save audio to file function."""
 
 #     print("Listening...")
 
 #     with sr.Microphone(
 #         chunk_size=MICROPHONE_CHUNK_SIZE,
-#         sample_rate=MICROPHONE_FRAME_RATE,
+#         sample_rate=MICROPHONE_SAMPLE_RATE,
 #         device_index=MICROPHONE_DEVICE_INDEX,
 #     ) as microphone:
 #         recognizer = sr.Recognizer()
-
 #         recognizer.pause_threshold = MICROPHONE_PAUSE_THRESHOLD
 
 #         recognizer.adjust_for_ambient_noise(
@@ -218,7 +235,7 @@ print()
 #             duration=MICROPHONE_DURATION,
 #         )
 
-#         audio = recognizer.listen(
+#         audio: AudioData = recognizer.listen(
 #             source=microphone,
 #             phrase_time_limit=MICROPHONE_PHRASE_TIME_LIMIT,
 #         )
@@ -230,9 +247,7 @@ print()
 
 
 # def main() -> None:
-#     """
-#     Main function
-#     """
+#     """Main function"""
 
 #     clear_screen()
 #     display_main_divider()
@@ -266,14 +281,16 @@ print()
 # **************************************************
 # import time
 
-# from rich import print
 # from dt_utility import (
 #     clear_screen,
 #     display_divider,
 #     display_main_divider,
 #     display_error_message,
 # )
+
+# from rich import print
 # from playsound3 import playsound
+
 # from dtx_speech_recognition import (
 #     listen,
 #     TEMP_AUDIO_FILE_PATH,
@@ -281,9 +298,7 @@ print()
 
 
 # def main() -> None:
-#     """
-#     Main function
-#     """
+#     """Main function"""
 
 #     clear_screen()
 #     display_main_divider()
@@ -338,9 +353,7 @@ print()
 
 
 # def main() -> None:
-#     """
-#     Main function
-#     """
+#     """Main function"""
 
 #     clear_screen()
 #     display_main_divider()

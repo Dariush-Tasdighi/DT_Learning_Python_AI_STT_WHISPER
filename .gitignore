@@ -1,16 +1,43 @@
+# Secrets
 .env
+*.key
+*.pem
+.env.*
 
-.venv/
+# Virtual Environments
+env/
+venv/
+.venv*/
+
+# VS Code
 .vscode/
-__pycache__/
 
+# OS
+.DS_Store
+Thumbs.db
+
+# Data & Local Files
 data/
-temp/
-input/
-output/
-speech_files/
+*.rar
+*.zip
+*.log
+*.sqlite3
+db.sqlite3
 
-app.py.log
-learn_03.py.log
-learn_01.py.log
-learn_02.py.log
+# Build / Packaging
+dist/
+build/
+*.egg-info/
+
+# Python Cache
+*.py[cod]
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Extra
+temp.wav
+temp.mp3
+temp/
+speech_files/
